@@ -1,0 +1,110 @@
+app:
+  host: 127.0.0.1
+  base_port: 7860
+  port_range: 30
+  shutdown_grace_sec: 10
+  startup_wait_sec: 120
+  log_level: INFO              # DEBUG | INFO | WARNING | ERROR
+ui:
+  default_language: ru
+  languages:                   # язык -> коды для движков
+    ru: {asr: ru-RU, tts: ru}
+    en: {asr: en-US, tts: en}
+    de: {asr: de-DE, tts: de}
+    fr: {asr: fr-FR, tts: fr}
+    bg: {asr: bg-BG, tts: bg}
+    es: {asr: es-ES, tts: es}
+    it: {asr: it-IT, tts: it}
+runtime:
+  python_version: "3.12"
+models:
+  auto_download: false         # false = скачивание только по кнопке в настройках; true = автоматически при запуске
+  asr:
+    id: nemotron-3.5-int8
+    folder: sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11
+    dir: ''                    # пусто = {app}/models/asr/<folder>; свой путь задавайте в config/config.local.yaml
+    files:                     # ключ: допустимые имена файла (ищется первый найденный, в том числе в подпапках)
+      encoder: [encoder.int8.onnx]
+      decoder: [decoder.int8.onnx]
+      joiner: [joiner.int8.onnx]
+      tokens: [tokens.txt]
+    min_size_kb: 500
+    download:                  # порядок: Hugging Face -> самое быстрое зеркало архива; источник выбирается один раз
+      hf_repo: csukuangfj2/sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11
+      urls: ["https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11.tar.bz2"]
+      sha256: ""               # пусто = без проверки суммы
+  tts:
+    id: supertonic-3
+    variant: auto              # INT8 или полная версия определяется по найденным файлам (информационно)
+    folder: sherpa-onnx-supertonic-3-tts-int8-2026-05-11
+    dir: ''                    # пусто = {app}/models/tts/<folder>; свой путь задавайте в config/config.local.yaml
+    files:                     # слева ключ (менять нельзя), справа варианты имён: int8 раньше полной версии
+      duration_predictor: [duration_predictor.int8.onnx, duration_predictor.onnx]
+      text_encoder: [text_encoder.int8.onnx, text_encoder.onnx]
+      vector_estimator: [vector_estimator.int8.onnx, vector_estimator.onnx]
+      vocoder: [vocoder.int8.onnx, vocoder.onnx]
+      tts_json: [tts.json]
+      unicode_indexer: [unicode_indexer.bin, unicode_indexer.json]   # .bin предпочтительнее, .json из оригинала Supertone как запасной
+      voice_style: [voice.bin, F2.json, F1.json]   # .bin (sherpa) либо папка voice_styles\ с F1..M5.json (полная модель Supertone)
+    min_size_kb: 100
+    download:
+      hf_repo: csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11
+      urls: ["https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2"]
+      sha256: ""
+asr:
+  max_record_sec: 120
+  min_record_sec: 0.4
+  tail_silence_samples: 11200
+tts:
+  voice: F2                    # порядок голосов: F1..F5, M1..M5 (индекс = sid); выбор в настройках интерфейса важнее
+  pitch: 0                     # тембр в полутонах, -6..6 (0 = без изменений); выбор в настройках интерфейса важнее
+  steps: 6
+  workers: 2                   # параллельные экземпляры синтеза
+  split_text: true             # true = текст режется на куски (параметры ниже); false = ответ озвучивается целиком одним куском
+  chunk_sentences: [2, 3]      # минимум и максимум предложений в куске (при split_text: true)
+  chunk_max_chars: 400
+  single_chunk_max_chars: 300  # короткий текст озвучивается целиком одним куском
+  pause_ms: 120
+llm:
+  provider: selectel_aig       # адрес и модель ИИ-сервиса задаются только здесь; config.local.yaml их не меняет
+  base_url: https://api.selectel.ru/aig/v1
+  model: deepseek/deepseek-v4.1-flash-1017
+  extra_headers:
+    HTTP-Referer: "https://github.com/ConstantinePluss/ai-for-study"
+    X-Title: AITutor
+  api_key_source: file         # file (тестировщик вводит выданный разработчиком ключ в настройках) | env | dev_config (ключ разработчика)
+  env_var_name: AITUTOR_API_KEY
+  dev_api_key: ""              # зашифрованный ключ, только для api_key_source: dev_config
+  temperature: 0.4
+  limits_enabled: true         # true = ограничивать длину ответа (max_tokens_block + запас ниже); false = лимиты не отправляются совсем, модель пишет до своего максимума
+  max_tokens_block: 900
+  max_tokens_chat: 4000         # режим «Чат»: потолок длины ответа
+  reasoning_enabled: false          # размышления модели: false = выключены везде (быстрее); пользователь меняет галочкой в настройках
+  reasoning_effort: high            # глубина размышлений, когда они включены: low | high | max (три кнопки в настройках; число токенов не задаётся)
+  first_token_timeout_sec: 40       # нет текста ответа за это время: обрыв и повтор без размышлений
+  slow_call_sec: 20                 # вызов дольше помечается SLOW в logs\llm_calls.log
+  cloudflare:                  # используется при provider: cloudflare
+    account_id: ""             # Account ID (Cloudflare -> Workers AI -> Use REST API)
+    api_token: ""              # API Token (Create a custom token, право Workers AI); заменяет ключ из настроек
+    model: ""
+  pricing:                     # тарифы модели, руб. за 1 млн токенов: по ним считаются расходы в logs\llm_usage.txt / .csv
+    currency: "₽"
+    input_per_m: 5.29          # новый вход (не из кэша)
+    output_per_m: 13.21        # выход (размышления входят сюда)
+    cache_read_per_m: 0.93     # вход из кэша
+  request_timeout_sec: 60       # пауза между порциями потока, не весь ответ
+  inter_token_timeout_sec: 25   # пауза посреди ответа: обрыв и продолжение с места разрыва
+  max_resumes: 2                # сколько раз дописывать ответ после обрыва посреди текста
+  max_continuations: 3
+  vision_enabled: true         # только если модель умеет изображения
+  context_max_messages: 24
+  raw_log: true                # сырые ответы модели в logs\llm_raw.log (для разбора: ошибка модели, промпта или разбора)
+  raw_log_prompt: false        # писать и то, что ушло модели (там текст ученика). false = текст ученика в лог не попадает
+  raw_log_reasoning: true      # писать рассуждения модели, если провайдер их присылает
+  raw_log_max_mb: 20           # размер одного файла llm_raw.log до ротации, МБ
+  raw_log_backups: 5           # сколько старых файлов хранить
+generation:
+  max_block_words: 200
+  plan_steps: [3, 50]          # режим обучения: минимум и потолок шагов плана (включая итоговую задачу); число внутри выбирает ИИ
+  stress_marks: false          # true = просить модель ставить ударения (знак U+0301 после ударной гласной) в тексте для озвучки, только для русского
+

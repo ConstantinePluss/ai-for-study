@@ -1,0 +1,15 @@
+# окружение и данные пользователя
+.venv/
+runtime/
+tools/
+data/
+logs/
+models/
+__pycache__/
+*.pyc
+
+# личные настройки разработчика
+config/config.local.yaml
+
+# инструменты разработчика (шифрование ключа и т.п.)
+dev-tools/

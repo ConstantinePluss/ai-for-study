@@ -1,0 +1,169 @@
+AI-FOR-STUDY RESTRICTIVE LICENSE v1.0
+Non-Commercial, No-Modification, No-Derivatives, Unmodified Copies Only
+
+Copyright (c) 2026 ConstantinePluss. All rights reserved.
+Repository: https://github.com/ConstantinePluss/ai-for-study
+Contact:    https://github.com/ConstantinePluss/ai-for-study/issues
+
+This is NOT an open-source license. The English text of this license is the
+only legally binding version; any translation (including those in the README
+files) is provided for convenience only.
+
+1. DEFINITIONS
+
+"Software" means everything in this repository and in every release archive
+published by the Licensor, including source code, scripts, installers,
+prompts, configuration files, user-interface texts and translations, icons,
+the logo and other brand assets, and documentation (except the Third-Party
+Components, see Section 7).
+
+"Licensor" means ConstantinePluss, the copyright holder.
+
+"You" means the person using the Software.
+
+"Commercial Use" means any use of the Software that is directed toward or
+connected with commercial advantage, monetary compensation or business
+activity, including: selling, renting, licensing or sublicensing the
+Software or access to it; offering it, or results produced with it, as a paid
+product or service (including paid tutoring, courses or subscriptions);
+bundling it with a paid product or service; using it within a for-profit
+organization or for the work of a business; using it to generate revenue
+from advertising, donations tied to its use, or data; and any use by or on
+behalf of a for-profit company.
+
+"Modify" means to change the Software in any way, including editing, patching,
+translating, adapting, recompiling, decompiling or reverse engineering
+(except where mandatory law allows this despite this license), removing or
+altering any notice, file or feature, or adding code or data to the Software's
+files. Changing documented settings through the program's own interface or
+through the intended user configuration file (config/config.local.yaml)
+is NOT a modification.
+
+"Derivative Work" means any work that is based on, copies parts of, is
+translated from, is linked with, or incorporates the Software or any part of
+it, whether it is paid or free, open or closed, public or private.
+
+"Unmodified Copy" means a complete, byte-for-byte identical copy of the
+Software (or of an official release archive) that includes this LICENSE file.
+
+2. GRANT OF RIGHTS
+
+Subject to all terms of this license, the Licensor grants You a worldwide,
+royalty-free, non-exclusive, non-transferable, non-sublicensable and
+revocable license to:
+
+(a) download, install and run the Unmodified Software for personal,
+    non-commercial purposes (for example, a student or a parent studying at
+    home), and for non-commercial use in non-profit educational settings;
+
+(b) configure the Software through its documented settings;
+
+(c) make and share Unmodified Copies free of charge, including by forking
+    the GitHub repository, provided that the fork and every copy remain
+    unmodified, keep this LICENSE and THIRD_PARTY_LICENSES.md, keep the
+    link to the original repository, and are not sold or offered as part of a
+    paid product or service. A fork is permitted as a copy; committing changes
+    to a fork's files is a Modification and is not permitted (see Section 3).
+
+Nothing in this license limits the rights that GitHub's Terms of Service give
+to other GitHub users, namely to view and to fork public repositories on
+GitHub. Those rights cover forks only, not Modification or Derivative Works.
+
+3. RESTRICTIONS
+
+Unless You have prior written permission from the Licensor, You must NOT:
+
+(a) use the Software for any Commercial Use;
+(b) Modify the Software, or distribute any modified version of it;
+(c) create, publish or distribute any Derivative Work, paid or free;
+(d) copy parts of the Software into another project, or use the Software's
+    prompts, texts, design, icons or logo in another product;
+(e) sell, rent, lease, sublicense, or otherwise charge for the Software, an
+    Unmodified Copy, or access to either;
+(f) host the Software or offer it to third parties as an online or managed
+    service;
+(g) remove or alter copyright, license, attribution or repository-link
+    notices;
+(h) use the Software, its prompts or its outputs to build, train or fine-tune
+    a competing product or service;
+(i) use the name, logo or branding of the Software to promote another product
+    or to suggest endorsement by the Licensor;
+(j) use the Software in any way that violates the law or the rights of
+    others, or the licenses of the Third-Party Components (Section 7).
+
+4. CONTRIBUTIONS
+
+If You send the Licensor a suggestion, patch or pull request, You grant the
+Licensor a perpetual, worldwide, irrevocable, royalty-free license to use,
+modify and distribute it as part of the Software under any terms. You get no
+right to keep or distribute a modified copy of the Software. Submitting a
+contribution does not create any obligation for the Licensor to accept it.
+
+5. OWNERSHIP
+
+The Software is licensed, not sold. The Licensor keeps all rights not
+expressly granted. No right is granted by implication or estoppel.
+
+6. TERMINATION
+
+This license ends automatically, without notice, if You breach any of its
+terms. After termination You must stop using the Software and delete all
+copies in Your possession, including forks and installations. The Licensor may
+also end this license at any time for future versions and copies by publishing
+a new license; versions You already lawfully received stay under the license
+they came with, as long as You comply with it. Sections 3, 5 and 8 to 10
+survive termination.
+
+7. THIRD-PARTY COMPONENTS AND MODELS
+
+The Software uses third-party libraries and tools, and downloads or calls
+third-party AI models. These are NOT part of this license, are NOT owned by
+the Licensor, and are governed by their own licenses and terms. They are listed
+in THIRD_PARTY_LICENSES.md. In particular:
+
+(a) The speech-recognition model (NVIDIA Nemotron 3.5 ASR Streaming 0.6B) and
+    the text-to-speech model (Supertone Supertonic 3) are downloaded
+    from third-party sources on first launch and are NOT distributed in
+    this repository. Each has its own license (OpenMDW-1.1 and BigScience
+    Open RAIL-M respectively), which includes its own conditions and use
+    restrictions. By downloading and using a model You accept its license
+    and must comply with it. The Licensor does not grant any right to those
+    models.
+(b) The language model that writes the answers is not included in the Software.
+    It is reached through an API using Your own API key, and is governed by the
+    terms of the model's author and of the API provider You choose. Texts
+    that You type, and files and images that You attach, are sent to that
+    provider. You are responsible for the provider's costs and terms.
+(c) This license does not restrict Your rights under the licenses of
+    Third-Party Components, and those licenses do not give You any rights to
+    the Software.
+
+8. NO WARRANTY
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE, ACCURACY AND NON-INFRINGEMENT. The Software uses
+artificial intelligence, whose answers may be wrong, incomplete or unsuitable.
+It is a study aid and is not a substitute for a teacher, a textbook or
+professional advice. You are responsible for checking its answers.
+
+9. LIMITATION OF LIABILITY
+
+TO THE EXTENT PERMITTED BY LAW, THE LICENSOR IS NOT LIABLE FOR ANY CLAIM OR
+DAMAGES (DIRECT, INDIRECT, INCIDENTAL, SPECIAL OR CONSEQUENTIAL, INCLUDING LOSS
+OF DATA OR API COSTS) ARISING FROM THE SOFTWARE OR ITS USE, WHETHER IN CONTRACT,
+TORT OR OTHERWISE. Liability that cannot be excluded by mandatory law (for
+example, for intent or for injury to life, body or health) remains unaffected.
+
+10. GENERAL
+
+(a) If a provision is invalid or unenforceable, the rest of this license stays
+    in force and the provision is replaced by the closest valid one.
+(b) This license is governed by the law of the Licensor's country of
+    residence, without its conflict-of-law rules. Mandatory consumer
+    protection rules of Your country of residence remain unaffected.
+(c) To ask for written permission for anything this license does not allow
+    (for example, a commercial or organizational use), contact the Licensor
+    through the link at the top of this file.
+
+By installing, copying or using the Software You agree to this license.

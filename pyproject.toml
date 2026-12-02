@@ -1,0 +1,30 @@
+# Метаданные проекта. Программа не устанавливается как пакет Python: её ставят скрипты из папки install/,
+# а зависимости перечислены в requirements.txt.
+[project]
+name = "ai-for-study"
+version = "0.21.0"   # держать равным APP_VERSION в app/core/config.py
+description = "ИИ Репетитор: локальный ИИ-репетитор для школьника (объяснения, план ответа, голосовой ввод и озвучка)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "LicenseRef-Proprietary"
+license-files = ["LICENSE", "THIRD_PARTY_LICENSES.md"]
+authors = [{ name = "ConstantinePluss", email = "" }]
+keywords = ["education", "tutor", "ai", "speech-recognition", "text-to-speech", "offline"]
+classifiers = [
+    "Private :: Do Not Upload",
+    "Intended Audience :: Education",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: Microsoft :: Windows :: Windows 10",
+    "Operating System :: Microsoft :: Windows :: Windows 11",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+]
+
+[project.urls]
+Homepage = "https://github.com/ConstantinePluss/ai-for-study"
+Repository = "https://github.com/ConstantinePluss/ai-for-study"
+Releases = "https://github.com/ConstantinePluss/ai-for-study/releases"
+Issues = "https://github.com/ConstantinePluss/ai-for-study/issues"
+
+[tool.uv]
+package = false

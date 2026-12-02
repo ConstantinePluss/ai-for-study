@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ИИ Репетитор</title>
+  <link rel="icon" href="brand/logo.png" type="image/png">
+  <link rel="stylesheet" href="vendor/katex.min.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="startup" class="overlay"><div class="startup-box"><img src="brand/logo.png" alt="" width="64" height="64"><p id="startup-text" data-i18n="start.loading"></p>
+    <ul id="model-status" class="model-status" hidden></ul>
+    <p id="voice-note" class="muted" hidden data-i18n="start.voice_note"></p>
+    <div class="row center">
+      <button id="btn-recheck" hidden data-i18n="start.recheck"></button>
+      <button id="btn-begin" class="primary" hidden data-i18n="start.begin"></button>
+    </div></div></div>
+  <div id="banner" class="banner" hidden data-i18n="net.reconnecting"></div>
+
+  <header class="topbar">
+    <button id="btn-sidebar" class="icon-btn only-narrow" aria-label="Чаты">☰</button>
+    <img src="brand/logo.png" alt="" width="28" height="28">
+    <span class="brand" data-i18n="app.title"></span>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="learn" data-i18n="tab.learn"></button>
+      <button class="tab" data-tab="lessons" data-i18n="tab.lessons"></button>
+      <button class="tab" data-tab="materials" data-i18n="tab.materials"></button>
+    </nav>
+    <button id="btn-settings" class="icon-btn" aria-label="Настройки">⚙</button>
+  </header>
+
+  <main class="layout">
+    <aside id="sidebar" class="sidebar" data-view="learn">
+      <button id="btn-new-chat" class="primary" data-i18n="chats.new"></button>
+      <input id="chat-search" type="search" data-i18n-placeholder="chats.search">
+      <ul id="chat-list" class="chat-list"></ul>
+    </aside>
+
+    <section id="view-learn" class="view chat-view">
+      <div id="plan-bar" class="plan-bar" hidden></div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <button id="btn-bottom" class="to-bottom" hidden data-i18n="chat.to_bottom"></button>
+      <div id="actions" class="actions" hidden></div>
+      <div id="composer" class="composer">
+        <div id="mode-switch" class="mode-switch" role="tablist">
+          <button id="mode-learn" class="active" data-mode="learn" data-i18n="mode.learn"></button>
+          <button id="mode-chat" data-mode="chat" data-i18n="mode.chat"></button>
+        </div>
+        <div id="attach-list" class="attach-list"></div>
+        <div class="composer-row">
+          <button id="btn-attach" class="icon-btn" hidden data-i18n-title="chat.attach">📎</button>
+          <input id="file-input" type="file" accept="image/png,image/jpeg,image/webp,.pdf,.docx,.txt" hidden>
+          <textarea id="input" rows="1" maxlength="8000" data-i18n-placeholder="chat.placeholder"></textarea>
+          <div id="mic-panel" class="mic-panel" hidden>
+            <canvas id="mic-wave" class="mic-wave"></canvas>
+            <span id="mic-timer" class="mic-timer">0:00</span>
+            <button id="mic-cancel" class="icon-btn" data-i18n-title="mic.cancel">✕</button>
+          </div>
+          <button id="btn-mic" class="icon-btn" hidden data-i18n-title="mic.start">🎤</button>
+          <button id="btn-send" class="primary round" data-i18n-title="chat.send">➤</button>
+          <button id="btn-stop" class="round stop" hidden data-i18n-title="chat.stop" aria-label="Остановить ответ"><span class="stop-ring"></span><span class="stop-sq"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-lessons" class="view soon" hidden><p data-i18n="soon"></p></section>
+    <section id="view-materials" class="view soon" hidden><p data-i18n="soon"></p></section>
+  </main>
+
+  <dialog id="name-dialog" class="dialog">
+    <h2 data-i18n="name.title"></h2>
+    <p class="muted" data-i18n="name.hint"></p>
+    <div class="row">
+      <input id="name-input" type="text" maxlength="40" autocomplete="off" data-i18n-placeholder="name.placeholder">
+    </div>
+    <label><span data-i18n="settings.language"></span><select id="name-language"></select></label>
+    <div class="row end"><button id="name-save" class="primary" data-i18n="name.save"></button></div>
+    <p id="name-error" class="muted"></p>
+  </dialog>
+
+  <dialog id="settings-dialog" class="dialog">
+    <h2 data-i18n="settings.title"></h2>
+    <label><span data-i18n="settings.language"></span><select id="set-language"></select></label>
+    <label><span data-i18n="settings.name"></span><input id="set-name" type="text" maxlength="40" autocomplete="off"></label>
+    <label class="check"><input id="set-auto-send" type="checkbox"><span data-i18n="settings.auto_send"></span></label>
+    <label class="check"><input id="set-auto-speak" type="checkbox"><span data-i18n="settings.auto_speak"></span></label>
+    <fieldset>
+      <legend data-i18n="settings.reasoning_group"></legend>
+      <label class="check"><input id="set-reasoning" type="checkbox"><span data-i18n="settings.reasoning"></span></label>
+      <div class="effort" id="set-effort" role="group">
+        <button type="button" data-effort="low" data-i18n="settings.effort_low"></button>
+        <button type="button" data-effort="high" data-i18n="settings.effort_high"></button>
+        <button type="button" data-effort="max" data-i18n="settings.effort_max"></button>
+      </div>
+      <small data-i18n="settings.reasoning_hint"></small>
+    </fieldset>
+    <fieldset>
+      <legend data-i18n="settings.voice_group"></legend>
+      <label><span data-i18n="settings.voice_gender"></span><select id="set-voice-gender"></select></label>
+      <label><span data-i18n="settings.voice_number"></span><select id="set-voice-number"></select></label>
+      <label><span><span data-i18n="settings.pitch"></span>: <b id="pitch-value"></b></span>
+        <input id="set-pitch" type="range" step="0.5"></label>
+      <div class="row"><button id="pitch-reset" data-i18n="settings.pitch_reset"></button></div>
+    </fieldset>
+    <fieldset>
+      <legend data-i18n="settings.tts_group"></legend>
+      <p id="tts-state" class="muted"></p>
+      <div class="row"><button id="tts-btn"></button> <button id="tts-path" class="secondary"></button></div>
+    </fieldset>
+    <fieldset>
+      <legend data-i18n="settings.asr_group"></legend>
+      <p id="asr-state" class="muted"></p>
+      <div class="row"><button id="asr-btn"></button> <button id="asr-path" class="secondary"></button></div>
+    </fieldset>
+    <fieldset>
+      <legend data-i18n="settings.api_key"></legend>
+      <p class="muted" data-i18n="settings.key_hint"></p>
+      <p id="key-status" class="muted"></p>
+      <div id="key-form" class="row">
+        <input id="key-input" type="password" autocomplete="off" spellcheck="false" data-i18n-placeholder="settings.key_placeholder">
+        <button id="key-save" data-i18n="settings.key_save"></button>
+      </div>
+      <div class="row">
+        <button id="key-test" data-i18n="settings.key_test"></button>
+        <button id="key-delete" data-i18n="settings.key_delete"></button>
+      </div>
+      <p id="key-result" class="muted"></p>
+    </fieldset>
+    <fieldset>
+      <legend data-i18n="settings.diag"></legend>
+      <pre id="diag" class="diag"></pre>
+      <div class="row">
+        <button id="btn-logs" data-i18n="settings.open_logs"></button>
+        <button id="btn-quit" class="danger-text" data-i18n="settings.quit"></button>
+      </div>
+    </fieldset>
+    <div class="row end"><button id="settings-close" class="primary" data-i18n="settings.close"></button></div>
+  </dialog>
+
+  <script src="vendor/marked.umd.js"></script>
+  <script src="vendor/purify.min.js"></script>
+  <script src="vendor/katex.min.js"></script>
+  <script src="js/markdown.js"></script>
+  <script src="js/net.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/speakbar.js"></script>
+  <script src="js/chatlist.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/startup.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
