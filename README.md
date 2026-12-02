@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-# ai-for-study
-=======
 <div align="center">
 
 <img src="static/brand/logo.png" alt="AI Tutor" width="128" height="128">
@@ -282,4 +279,3 @@ The key is stored encrypted in `data/secrets`.
 
 See [LICENSE](LICENSE) (the English text is legally binding; translations are for convenience only): non-commercial use of the unmodified program. Commercial use, modification and any derivative products are prohibited. Unmodified copies and forks are allowed.
 Models and libraries have their own licenses: [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
->>>>>>> 4143c07 (Beta 1.0)
